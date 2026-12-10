@@ -12,7 +12,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
+<meta name="theme-color" content="#14213D">
 <meta name="author" content="Raphaël BLANCO--THIAW-NIAM">
 <!-- <link rel="canonical" href="https://[ton-domaine]/"> : à décommenter une fois le domaine choisi -->
 <meta name="site-kind" content="tech">
@@ -30,10 +30,10 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --p-bg: #14213D; --p-surface: #1B2B4D; --p-ink: #F4EDE0; --p-muted: #BDB4A4;
+  --p-accent: #FF6B5B; --p-accent-ink: #14213D; --p-action: #FF6B5B; --p-action-ink: #14213D;
+  --p-inv-bg: #F4EDE0; --p-inv-surface: #E8DDCB; --p-inv-ink: #14213D; --p-inv-muted: #4A5573;
+  --p-inv-accent: #14213D; --p-inv-accent-ink: #F4EDE0; --p-inv-action: #14213D; --p-inv-action-ink: #F4EDE0;
   --font-display: "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/liquid-glass.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -126,7 +127,7 @@
           <div class="d-win__body">
             <div class="inbox">
               <div class="q" aria-hidden="true">Rechercher dans le portfolio</div>
-              <button type="button" class="t is-on" data-scene="alternance" aria-pressed="true"><i style="background:#5ab9fc" aria-hidden="true">AL</i><b>alternance.txt</b><time>2026</time><span>Disponible dès maintenant</span></button>
+              <button type="button" class="t is-on" data-scene="alternance" aria-pressed="true"><i style="background:#FF6B5B" aria-hidden="true">AL</i><b>alternance.txt</b><time>2026</time><span>Disponible dès maintenant</span></button>
               <button type="button" class="t" data-scene="parcours" aria-pressed="false"><i style="background:#9fd3b5" aria-hidden="true">PA</i><b>parcours.txt</b><time>2028</time><span>BTS SIO, Bachelor SRC, Mastère</span></button>
               <button type="button" class="t" data-scene="projets" aria-pressed="false"><i style="background:#f3c98b" aria-hidden="true">PR</i><b>projets/</b><time>6</time><span>Six projets réalisés</span></button>
             </div>
@@ -196,10 +197,16 @@
   <!-- OBJECTIF (moment liquid-type : la phrase-titre ondule sous le pointeur) -->
   <section class="section statement" id="objectif" aria-labelledby="objectif-h">
     <div class="wrap">
+      <div class="objectif-grid">
       <div data-moment="liquid-type" class="section-head objectif">
         <p class="t-label">Objectif</p>
         <h2 id="objectif-h" class="mo-lt__type">Sécuriser les infrastructures que j’administre</h2>
         <p class="t-lead">En Mastère à Sup de Vinci, j’approfondis la cybersécurité pour sécuriser ces infrastructures au sein d’une entreprise, en alternance jusqu’en 2028.</p>
+      </div>
+      <!-- 3D : baie serveur modélisée dans Blender (img/3d/), animée au défilement par js/scene3d.js ; l'image reste si la 3D ne charge pas -->
+      <figure class="obj3d obj3d--baie" data-3d="baie" data-src="img/3d/baie-securisee.glb">
+        <img src="img/3d/baie-securisee.webp" width="474" height="758" alt="Baie de serveurs protégée par un bouclier et un cadenas." loading="lazy">
+      </figure>
       </div>
     </div>
   </section>
@@ -320,8 +327,13 @@
   <section class="section g2" id="travaux" aria-labelledby="travaux-h">
     <div class="wrap">
       <div class="group">
+        <div class="head-3d">
         <div class="section-head">
           <h2 id="travaux-h">Travaux pratiques. <span class="muted">Attaque, défense, cloud et cryptologie, détaillés pas à pas.</span></h2>
+        </div>
+        <figure class="obj3d obj3d--laptop" data-3d="laptop" data-src="img/3d/laptop.glb">
+          <img src="img/3d/laptop.webp" width="762" height="696" alt="Ordinateur portable ouvert sur un terminal : scan réseau, test TLS et règles de pare-feu." loading="lazy">
+        </figure>
         </div>
         <div class="grid tp-grid">
           <div class="span-6 tp-col">
@@ -712,7 +724,12 @@
         <div><h2 id="close-h">Alternance en cybersécurité, 2026-2028</h2><p class="t-lead">Je cherche une entreprise pour le Mastère Cybersécurité de Sup de Vinci, dès maintenant.</p></div>
         <a class="btn btn--primary" href="cv/CV_Raphael_BLANCO--THIAW-NIAM.pdf" download>Télécharger mon CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">Raphaël</p>
+      <div class="close__row">
+        <p class="close__word" aria-hidden="true">Raphaël</p>
+        <figure class="obj3d obj3d--switch" data-3d="switch" data-src="img/3d/switch.glb">
+          <img src="img/3d/switch.webp" width="777" height="369" alt="Commutateur réseau 24 ports avec ses cordons de brassage branchés." loading="lazy">
+        </figure>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -741,5 +758,6 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="js/scene3d.js"></script>
 </body>
 </html>

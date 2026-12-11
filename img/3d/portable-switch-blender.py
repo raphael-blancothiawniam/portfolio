@@ -163,7 +163,8 @@ def switch():
     port = mat("port-rj45", "05070C", 0, 0.6); metal = mat("cage-metal", "B8BEC8", 1.0, 0.3)
     coral = mat("bande-corail", "FF6B5B", 0.3, 0.35); cream = mat("etiquette", "F4EDE0", 0, 0.5)
     plug = mat("fiche-transparente", "D9DEE6", 0.0, 0.15)
-    leds = [mat("led-a", "2FD27A", 0, .2, emit=4), mat("led-b", "FFB547", 0, .2, emit=4), mat("led-c", "2FD27A", 0, .2, emit=4)]
+    link = mat("led-link", "2FD27A", 0, .2, emit=4)          # lien établi : vert fixe
+    off = mat("led-eteinte", "1A2233", 0, .4)               # port libre : voyant éteint
     cab = [mat("cable-corail", "FF6B5B", 0, .45), mat("cable-creme", "F4EDE0", 0, .5), mat("cable-bleu", "3A5BA0", 0, .5)]
     W, D, H = .44, .26, .0445
     k.box((W, D, H), (0, 0, 0), body, .003)
@@ -177,8 +178,13 @@ def switch():
             x = -.11 + c * .0148 + (c // 6) * .008; z = .0075 if r == 0 else -.0075
             k.box((.013, .006, .0115), (x, -D / 2 - .002, z), metal, .0008)
             k.box((.0105, .006, .009), (x, -D / 2 - .0035, z), port, .0006)
-            k.box((.0025, .002, .002), (x - .0035, -D / 2 - .0052, z + .0068 * (1 if r == 0 else -1)), random.choice(leds), .0004)
-            if random.random() < .55: plugged.append((x, z, r))
+            on = random.random() < .6
+            # deux voyants par port : lien (vert fixe) et activité (orange, un matériau par port pour clignoter seul)
+            act = mat(f"led-act-{r}-{c}", "FFB547", 0, .2, emit=4) if on else off
+            zl = z + .0071 * (1 if r == 0 else -1)
+            k.box((.0042, .003, .0024), (x - .0033, -D / 2 - .0058, zl), link if on else off, .0005)
+            k.box((.0042, .003, .0024), (x + .0033, -D / 2 - .0058, zl), act, .0005)
+            if on: plugged.append((x, z, r))
     for c in range(4):  # cages SFP
         k.box((.014, .006, .009), (.125 + c * .018, -D / 2 - .002, 0), metal, .001)
         k.box((.011, .006, .006), (.125 + c * .018, -D / 2 - .0035, 0), port, .0006)
@@ -193,4 +199,7 @@ def switch():
     export("switch")
     render("switch", (.42, -.95, .34), (.0, -.05, -.03), 52, (1100, 700))
 
-laptop(); switch(); print("OK")
+only = os.environ.get("ONLY")
+if only in (None, "laptop"): laptop()
+if only in (None, "switch"): switch()
+print("OK")

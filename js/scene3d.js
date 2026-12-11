@@ -3,7 +3,7 @@
 // si WebGL manque, si le chargement échoue ou si le visiteur a demandé de réduire les animations.
 const figs = [...document.querySelectorAll('[data-3d]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const V = '../assets/vendor/three/';
+const V = '../assets/three/';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
